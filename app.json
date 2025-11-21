@@ -1,48 +1,70 @@
 {
   "expo": {
-    "name": "Homekooc_Client",
-    "slug": "Homekooc_Client",
+    "name": "Homekooc Client",
+    "slug": "Homekooc-client",
+    "owner": "fatmanouioui",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/splash.png",
     "scheme": "homekoocclient",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "packagerOpts": {
+      "sourceExts": [
+        "js",
+        "jsx",
+        "svgx",
+        "svg"
+      ],
+      "transformer": "node_modules/react-native-svg-transformer/index.js"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "We use Face ID to securely log you into your account.",
+        "NSCameraUsageDescription": "Allow access to camera to take profile photos",
+        "NSPhotoLibraryUsageDescription": "Allow access to photo library to upload profile photos"
+      }
     },
     "android": {
+      "permissions": [
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#fff",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "package": "com.fatmanouioui.Homekoocclient"
     },
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
+    "splash": {
+      "backgroundColor": "#EF3F50",
+      "resizeMode": "contain",
+      "image": "./assets/images/splash-icon.png"
+    },
     "plugins": [
       "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
-          "dark": {
-            "backgroundColor": "#000000"
-          }
-        }
-      ]
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "e9e94da5-80df-4e55-901e-ee5c2de815bb"
+      }
     }
   }
 }
